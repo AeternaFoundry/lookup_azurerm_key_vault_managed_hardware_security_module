@@ -3,5 +3,12 @@ data "azurerm_key_vault_managed_hardware_security_module" "key_vault_managed_har
 
   name                = each.value.name
   resource_group_name = each.value.resource_group_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 

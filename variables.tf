@@ -4,11 +4,17 @@ Map of key_vault_managed_hardware_security_module_lookup, attributes below
 Required:
     - name
     - resource_group_name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     name                = string
     resource_group_name = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -16,7 +22,7 @@ EOT
         (!can(regex("--", v.name))) && (can(regex("^[a-zA-Z][-a-zA-Z\\d]{1,22}[a-zA-Z\\d]$", v.name)))
       )
     ])
-    error_message = "all of: "
+    error_message = "all of: must not match --; must match ^[a-zA-Z][-a-zA-Z\\d]{1,22}[a-zA-Z\\d]$"
   }
   validation {
     condition = alltrue([
